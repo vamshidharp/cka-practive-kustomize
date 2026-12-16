@@ -1,0 +1,56 @@
+resources:
+- ../../base
+
+
+namePrefix: test-
+
+#patches:
+#- path: decreas-replicas.yaml
+#- path: decrease-resources.yaml
+
+commonLabels:
+  environment: test
+
+
+namespace: test
+
+patches:
+- target:
+    kind: Deployment
+    name: web-app
+  patch: |-
+    - op: replace
+      path: /spec/replicas
+      value: 2
+
+- target: 
+    kind: Deployment
+    name: web-app
+  patch: |-
+    - op: replace
+      path: /spec/template/spec/containers/0/image
+      value: nginx:latest
+
+- target:
+    kind: Deployment
+    name: web-app
+  patch: |-
+    - op: replace
+      path: /spec/template/spec/containers/0/resources/requests/cpu
+      value: "1000m"
+
+- target:
+    kind: Deployment
+    name: web-app
+  patch: |-
+    - op: replace
+      path: /spec/template/spec/containers/0/resources/requests/memory
+      value: "1024Mi"
+
+- target:
+    kind: Deployment
+    name: web-app
+  patch: |-
+    - op: add
+      path: /spec/template/spec/containers/0/command
+      value: ["sleep", "3600"]

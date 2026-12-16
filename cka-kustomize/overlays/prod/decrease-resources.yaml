@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+spec:
+  template:
+    spec:
+      containers:
+      - name: web-app
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+        image: nginx:1.27
+        envFrom:
+        - configMapRef:
+            name: prod-configmap

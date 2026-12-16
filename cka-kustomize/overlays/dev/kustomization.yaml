@@ -1,0 +1,15 @@
+resources:
+- ../../base
+
+
+namePrefix: dev-
+
+patches:
+- path: decreas-replicas.yaml
+- path: decrease-resources.yaml
+
+commonLabels:
+  environment: development
+
+
+namespace: development

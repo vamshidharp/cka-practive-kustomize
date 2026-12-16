@@ -1,0 +1,20 @@
+resources:
+- ../../base
+
+
+namePrefix: prod-
+
+patches:
+- path: decreas-replicas.yaml
+- path: decrease-resources.yaml
+
+commonLabels:
+  environment: production
+
+configMapGenerator:
+- name: prod-configmap
+  literals:
+  - APP_MODE=production
+  - LOG_LEVEL=warning
+
+namespace: production
