@@ -5,13 +5,28 @@ metadata:
 spec:
   template:
     spec:
+      volumes:
+      - name: nginx-logs
+        emptyDir: {} 
       containers:
       - name: web-app
         resources:
           requests:
+            memory: "128Mi"
+            cpu: "200m"
+          limits:
             memory: "256Mi"
-            cpu: "250m"
+            cpu: "500m"
         image: nginx:1.27
+        volumeMounts:
+        - name: nginx-logs
+          mountPath: /var/log/nginx
         envFrom:
         - configMapRef:
             name: prod-configmap
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
